@@ -1,4 +1,4 @@
-package by.tagaism.ws.productMicroservice;
+package by.tagaism.ws.productmicroservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
