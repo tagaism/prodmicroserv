@@ -2,6 +2,7 @@ package by.tagaism.ws.productmicroservice.service;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,7 +24,7 @@ public class ProductServiceImpl implements ProductService{
   }
 
   @Override
-  public String createProduct(CreateProductDto createProductDto) {
+  public String createProduct(CreateProductDto createProductDto) throws InterruptedException, ExecutionException {
     //TODO save to DB
     String productId = UUID.randomUUID().toString();
 
@@ -32,15 +33,12 @@ public class ProductServiceImpl implements ProductService{
       createProductDto.getPrice(), createProductDto.getQuantity()
     );
 
-    CompletableFuture<SendResult<String, ProductCreatedEvent>> future = kafkaTemplate.send("product-created-events-topic", productId, productCreatedEvent);
+    SendResult<String, ProductCreatedEvent> result = kafkaTemplate.send("product-create-events-topic", productId, productCreatedEvent).get();
 
-    future.whenComplete((result, exception) -> {
-      if(exception != null) {
-        LOGGER.error("Failed to send message: {}", exception.getMessage());
-      } else {
-        LOGGER.info("Message sent successfully: {}", result.getRecordMetadata());
-      }
-    });
+    LOGGER.info("Topic: {}", result.getRecordMetadata().topic());
+    LOGGER.info("Partition: {}", result.getRecordMetadata().partition());
+    LOGGER.info("Offset: {}", result.getRecordMetadata().offset());
+    LOGGER.info("Timestamp: {}", result.getRecordMetadata().timestamp());
 
     LOGGER.info("Return: {}", productId);
 
