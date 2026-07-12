@@ -1,5 +1,7 @@
 package by.tagaism.ws.productmicroservice.controller;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.util.Date;
 import java.util.concurrent.ExecutionException;
 
@@ -34,8 +36,10 @@ public class ProductController {
       productId = productService.createProduct(createBodyDto);
     } catch (Exception e) {
       // TODO Auto-generated catch block
-      LOGGER.error("Error creating product: {}", e.getMessage());
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorMessage(new Date(), e.getMessage(), e.getStackTrace().toString()));
+      LOGGER.error("Error creating product: {}", e.getMessage(), e);
+      StringWriter stackTrace = new StringWriter();
+      e.printStackTrace(new PrintWriter(stackTrace));
+      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorMessage(new Date(), e.getMessage(), stackTrace.toString()));
     }
     return ResponseEntity.status(HttpStatus.CREATED).body(productId);
   }
