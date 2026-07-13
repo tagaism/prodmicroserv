@@ -1,7 +1,6 @@
 package by.tagaism.ws.productmicroservice.service;
 
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
 import org.slf4j.Logger;
