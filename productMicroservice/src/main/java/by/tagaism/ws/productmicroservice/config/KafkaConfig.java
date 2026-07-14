@@ -39,17 +39,24 @@ public class KafkaConfig {
   @Value("${spring.kafka.producer.properties.request.timeout.ms}")
   private String requestTimeout;
 
+  @Value("${spring.kafka.producer.properties.enable.idempotence}")
+  private String idempotence;
+
+  @Value("${spring.kafka.producer.properties.max.in.flight.requests.per.connection}")
+  private String maxInflightRequest;
   
   Map<String, Object> producerConfig() {
     Map<String, Object> config = new HashMap<>();
 
     config.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
-    config.put(ProducerConfig.PARTITIONER_IGNORE_KEYS_CONFIG, keySerializer);
+    config.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, keySerializer);
     config.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, valueSerializer);
     config.put(ProducerConfig.ACKS_CONFIG, acks);
     config.put(ProducerConfig.DELIVERY_TIMEOUT_MS_CONFIG, deliveryTimeout);
     config.put(ProducerConfig.LINGER_MS_CONFIG, linger);
     config.put(ProducerConfig.REQUEST_TIMEOUT_MS_CONFIG, requestTimeout);
+    config.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, idempotence);
+    config.put(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION, maxInflightRequest);
 
     return config;
   }
