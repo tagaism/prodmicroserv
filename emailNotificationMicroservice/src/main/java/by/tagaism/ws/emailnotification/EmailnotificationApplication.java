@@ -1,13 +1,13 @@
-package by.tagaism.ws.EmailNotification;
+package by.tagaism.ws.emailNotification;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class EmailNotificationMicroserviceApplication {
+public class EmailnotificationApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(EmailNotificationMicroserviceApplication.class, args);
+		SpringApplication.run(EmailnotificationApplication.class, args);
 	}
 
 }
